@@ -1,0 +1,16 @@
+{% load menu_tags %}
+
+{% if menu_items %}
+  <ul class="menu">
+    {% for item in menu_items %}
+      <li class="menu-item {{ item.active_class }}">
+        <a href="{{ item.href }}">{{ item.text }}</a>
+        {% if item.has_children_in_menu %}
+          {% sub_menu item template="menus/sub_menu.html" %}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="empty-menu">{{ empty_message }}</p>
+{% endif %}

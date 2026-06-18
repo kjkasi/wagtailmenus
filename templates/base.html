@@ -1,0 +1,49 @@
+{% load static wagtailcore_tags menu_tags %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ page.title|default:"Wagtailmenus example" }}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Wagtailmenus example</a>
+      <nav class="menu-block" aria-label="Главное меню">
+        <h2>Main menu</h2>
+        {% main_menu template="menus/main_menu.html" %}
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="menu-block">
+          <h2>Section menu</h2>
+          {% section_menu template="menus/section_menu.html" %}
+        </section>
+
+        <section class="menu-block">
+          <h2>Children menu</h2>
+          {% children_menu template="menus/children_menu.html" %}
+        </section>
+      </aside>
+
+      <section class="content">
+        {% block content %}{% endblock %}
+      </section>
+
+      <aside class="sidebar">
+        <section class="menu-block">
+          <h2>Flat menu: footer</h2>
+          {% flat_menu "footer" template="menus/flat_menu.html" %}
+        </section>
+
+        <section class="menu-block">
+          <h2>Flat menu: utility</h2>
+          {% flat_menu "utility" template="menus/flat_menu.html" %}
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
